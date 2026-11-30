@@ -39,22 +39,34 @@
             touch-action: manipulation;
         }
 
-        /* 右上角語言切換按鈕 */
-        .lang-switch {
+        /* 頂部白色區塊 */
+        .top-header {
+            position: relative;
+            background-color: #ffffff;
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 28px 20px;
+        }
+
+        /* 語言按鈕容器 */
+        .lang-bar {
             position: absolute;
-            top: 20px;
+            top: 18px;
             right: 20px;
-            background: rgba(255, 255, 255, 0.96);
+            z-index: 100;
+        }
+
+        /* 語言切換按鈕 */
+        .lang-switch {
+            background: #ffffff;
             border: 1px solid var(--accent-gold);
             color: #122119;
-            padding: 6px 14px;
+            padding: 5px 13px;
             border-radius: 20px;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-family: var(--font-sans);
             font-weight: 600;
             transition: all 0.3s ease;
-            z-index: 100;
             white-space: nowrap;
         }
 
@@ -63,16 +75,12 @@
             color: var(--surface-warm);
         }
 
-        /* 頂部 Logo 區塊：配合 MESA 雅致亮白底色 */
+        /* Logo 水平置中區塊 */
         .header-logos {
-            position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 44px;
-            padding: 30px 20px;
-            background-color: #ffffff;
-            border-bottom: 2px solid var(--accent-gold);
         }
 
         .header-logos img {
@@ -400,26 +408,26 @@
             margin-bottom: 0;
         }
 
-        /* 響應式調整 */
+        /* 響應式調整：手機版將語言列與 Logo 區塊徹底分行 */
         @media (max-width: 600px) {
-            .header-logos {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 20px 28px;
-                padding: 14px 16px 22px;
+            .top-header {
+                padding: 10px 14px 18px;
+            }
+            .lang-bar {
+                position: static;
+                display: flex;
+                justify-content: flex-end;
+                margin-bottom: 10px;
             }
             .lang-switch {
-                position: static;
-                align-self: flex-end;
-                width: 100%;
-                max-width: fit-content;
-                margin-left: auto;
-                padding: 5px 12px;
-                font-size: 0.78rem;
+                padding: 4px 10px;
+                font-size: 0.72rem;
+            }
+            .header-logos {
+                gap: 28px;
             }
             .header-logos img {
-                max-height: 48px;
-                flex: 0 1 auto;
+                max-height: 46px;
             }
             .hero { padding: 44px 18px; }
             .hero h1 { font-size: 2.1rem; }
@@ -435,11 +443,15 @@
 </head>
 <body>
 
-    <!-- Logo 區塊（僅保留 Seapower 與 Querciabella；手機版語言按鈕獨立置頂靠右，不壓 Logo） -->
-    <div class="header-logos">
-        <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">繁中 / EN</button>
-        <img src="logo/sp.png" alt="Seapower Logo">
-        <img src="logo/querciabella.png" alt="Querciabella Logo">
+    <!-- 頂部白色區塊：第一行語言切換，第二行雙 Logo 水平置中 -->
+    <div class="top-header">
+        <div class="lang-bar">
+            <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">繁中 / EN</button>
+        </div>
+        <div class="header-logos">
+            <img src="logo/sp.png" alt="Seapower Logo">
+            <img src="logo/querciabella.png" alt="Querciabella Logo">
+        </div>
     </div>
 
     <!-- 首頁 Event 資料 -->
