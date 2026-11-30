@@ -36,6 +36,7 @@
             font-family: var(--font-sans);
             line-height: 1.6;
             padding-bottom: 40px;
+            touch-action: manipulation;
         }
 
         /* 右上角語言切換按鈕 */
@@ -43,7 +44,7 @@
             position: absolute;
             top: 20px;
             right: 20px;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid var(--accent-gold);
             color: #122119;
             padding: 6px 14px;
@@ -54,6 +55,7 @@
             font-weight: 600;
             transition: all 0.3s ease;
             z-index: 100;
+            white-space: nowrap;
         }
 
         .lang-switch:hover {
@@ -400,11 +402,31 @@
 
         /* 響應式調整 */
         @media (max-width: 600px) {
+            .header-logos {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px 28px;
+                padding: 14px 16px 22px;
+            }
+            .lang-switch {
+                position: static;
+                align-self: flex-end;
+                width: 100%;
+                max-width: fit-content;
+                margin-left: auto;
+                padding: 5px 12px;
+                font-size: 0.78rem;
+            }
+            .header-logos img {
+                max-height: 48px;
+                flex: 0 1 auto;
+            }
+            .hero { padding: 44px 18px; }
             .hero h1 { font-size: 2.1rem; }
             .section-title { font-size: 1.8rem; }
+            .about-wrapper { padding: 24px 18px; }
             .wine-info-grid { grid-template-columns: 1fr; }
             .winery-gallery { grid-template-columns: 1fr; }
-            .header-logos img { max-height: 50px; }
             .menu-course { padding: 22px 14px; }
             .dish-main-text { font-size: 0.8rem; }
             .dish-sub-text { font-size: 0.72rem; }
@@ -413,11 +435,9 @@
 </head>
 <body>
 
-    <!-- 右上角語言切換按鈕 -->
-    <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">繁中 / EN</button>
-
-    <!-- Logo 區塊（僅保留 Seapower 與 Querciabella） -->
+    <!-- Logo 區塊（僅保留 Seapower 與 Querciabella；手機版語言按鈕獨立置頂靠右，不壓 Logo） -->
     <div class="header-logos">
+        <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">繁中 / EN</button>
         <img src="logo/sp.png" alt="Seapower Logo">
         <img src="logo/querciabella.png" alt="Querciabella Logo">
     </div>
@@ -435,14 +455,12 @@
         <h2 class="section-title" data-en="ABOUT QUERCIABELLA" data-tc="關於美橡樹酒莊">ABOUT QUERCIABELLA</h2>
         <div class="about-wrapper">
             <div class="about-section en-about">
-                <p>Founded in 1974, Querciabella is located in the heart of the Chianti Classico region in the hills of Tuscany. The name, meaning "beautiful oak," pays homage to the majestic trees and pristine natural beauty surrounding the estate.</p>
-                <p>Committed to absolute sustainability, Querciabella has practiced organic farming since 1988 and transitioned entirely to <strong>plant-based biodynamics</strong> in 2000. Strictly avoiding any animal-derived inputs, the estate stands globally as a pioneer in certified vegan fine winemaking.</p>
-                <p>Through meticulous high-altitude vineyard management, low yields, and uncompromising craftsmanship, Querciabella combines traditional Tuscan terroir with modern ethical responsibility, producing world-class wines of exceptional complexity, vibrant acidity, and remarkable aging potential.</p>
+                <p>Founded in 1974 by Giuseppe Castiglioni, a global entrepreneur and passionate wine lover, Querciabella was born from the vision of bringing world-class winemaking to Chianti Classico. From the pioneering release of Camartina in 1981 — one of the very first Super Tuscans — to the debut of Batàr in 1988, the estate has consistently set new benchmarks for innovation and quality. Today, under the stewardship of Giuseppe’s daughter Mita and her children Andrea and Selene, Querciabella remains true to its founding spirit while continuing to shape the future of Tuscan fine wine.</p>
+                <p>A trailblazer in sustainable viticulture, Querciabella has farmed its vineyards organically since 1988. The estate now encompasses about 95 hectares of vineyards across Chianti Classico and its coastal property in Maremma. What began as a commitment to environmental responsibility has evolved into a broader philosophy: true sustainability lies not only in method, but in balance. Our practices go beyond certification, focusing on tailored, low-impact approaches that respect the natural ecosystem and its rhythms. In this way, we craft wines of depth, precision and distinctive character — authentic reflections of their origin.</p>
             </div>
             <div class="about-section tc-about" style="display:none;">
-                <p>Querciabella（美橡樹酒莊）創立於 1974 年，位於義大利托斯卡尼（Tuscany）心臟地帶的 Chianti Classico 產區。酒莊名稱意為「美麗的橡樹」，象徵著對這片自然土地與莊園周圍原生美景的敬意。</p>
-                <p>Querciabella 自 1988 年起全面實施有機耕作，並於 2000 年率先轉型為<strong>完全基於植物的生物動力法（Plant-based Biodynamics）</strong>。酒莊嚴格禁止使用任何動物性產品或副產品，是全球首屈一指的純素（Vegan）認證頂級酒莊。</p>
-                <p>透過高海拔葡萄園的精緻微氣候、極低的產量控制以及卓越的釀造工藝，Querciabella 完美融合了傳統托斯卡尼風土與現代永續理念，創造出具有極佳複雜度、優雅酸度與優雅陳年潛力的世界級佳釀。</p>
+                <p>Querciabella（美橡樹酒莊）由熱愛葡萄酒的環球企業家 Giuseppe Castiglioni 於 1974 年創立，初衷是將世界級的釀酒工藝帶入 Chianti Classico 產區。從 1981 年開創先河推出首批 Super Tuscan 之一的 Camartina，到 1988 年發表 Batàr，酒莊在創新與品質上始終樹立新標竿。如今，在創辦人女兒 Mita 與其子女 Andrea 及 Selene 的帶領下，Querciabella 秉持創始精神，持續塑造托斯卡尼頂級佳釀的未來。</p>
+                <p>作為永續葡萄栽培的先驅，Querciabella 自 1988 年起便以有機方式耕作，現於 Chianti Classico 與 Maremma 海岸產區擁有約 95 公頃葡萄園。這份始於環境責任的承諾，已昇華為更深層的理念：真正的永續不僅在於方法，更在於平衡。我們的實踐超越認證本身，著重因地制宜、低干預的方式，尊重自然生態與其節律，從而釀造出兼具深度、精準度與鮮明個性的佳釀，真實映照風土本源。</p>
             </div>
 
             <!-- 酒莊相片展示 -->
