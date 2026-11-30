@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Querciabella Pairing Dinner | 3 December 2026</title>
+    <!-- Google Fonts 載入 Querciabella 風格字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* 結合 Querciabella 托斯卡尼深綠 & MESA 暖米象牙與雅金配色 */
+            --bg-color: #122119;
+            --card-bg: #1a2d23;
+            --surface-warm: #f7f4ed;
+            --accent-gold: #c9a259;
+            --accent-gold-soft: rgba(201, 162, 89, 0.28);
+            --text-light: #f7f4ed;
+            --text-muted: #b5c2b9;
+            --border-color: rgba(201, 162, 89, 0.32);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        /* 右上角語言切換按鈕 */
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--accent-gold);
+            color: #122119;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .lang-switch:hover {
+            background-color: var(--accent-gold);
+            color: var(--surface-warm);
+        }
+
+        /* 頂部 Logo 區塊：配合 MESA 雅致亮白底色 */
+        .header-logos {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 44px;
+            padding: 30px 20px;
+            background-color: #ffffff;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .header-logos img {
+            max-height: 65px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Hero 區塊 */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(180deg, #122119 0%, #192b21 60%, #20352a 100%);
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .hero .date {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        /* 主容器：適度放寬讓長菜名也能盡量單行呈現 */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin: 50px 0 30px 0;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 10px auto 0;
+        }
+
+        /* 品牌簡介區塊 */
+        .about-wrapper {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 50px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .about-section {
+            text-align: justify;
+        }
+
+        .about-section p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .about-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 酒莊相片畫廊 */
+        .winery-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(201, 162, 89, 0.22);
+        }
+
+        .winery-photo-card {
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background-color: #0e1a13;
+            aspect-ratio: 4 / 3;
+        }
+
+        .winery-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .winery-photo-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* 菜單區塊 */
+        .menu-course {
+            margin-bottom: 36px;
+            background: var(--card-bg);
+            padding: 28px 24px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .course-header {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .dish-item {
+            margin-bottom: 18px;
+            text-align: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .dish-item::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* 所有菜名不換行、盡量一行顯示 */
+        .dish-main-text {
+            font-size: clamp(0.84rem, 1.45vw, 1.06rem);
+            font-weight: 500;
+            color: var(--text-light);
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .dish-sub-text {
+            font-size: clamp(0.76rem, 1.2vw, 0.9rem);
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-style: italic;
+            white-space: nowrap;
+            display: block;
+        }
+
+        /* 酒款按鈕與連結 */
+        .wine-pairing {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(201, 162, 89, 0.16);
+            text-align: center;
+        }
+
+        .wine-tag {
+            display: inline-block;
+            background-color: rgba(201, 162, 89, 0.12);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+            text-decoration: none;
+        }
+
+        .wine-tag:hover {
+            background-color: var(--accent-gold);
+            color: #122119;
+            box-shadow: 0 0 10px rgba(201, 162, 89, 0.4);
+        }
+
+        /* Modal 彈出頁面 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid var(--accent-gold);
+            width: 90%;
+            max-width: 650px;
+            border-radius: 6px;
+            position: relative;
+            color: var(--text-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: var(--accent-gold);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .wine-detail-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .wine-detail-header h3 {
+            font-family: var(--font-serif);
+            font-size: 1.7rem;
+            color: var(--accent-gold);
+        }
+
+        .wine-detail-header h4 {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        /* 產品圖片容器：純白色背景 */
+        .wine-img-container {
+            text-align: center;
+            margin: 20px 0;
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .wine-img-container img {
+            max-height: 280px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .wine-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 0.88rem;
+        }
+
+        .wine-info-item span {
+            color: var(--accent-gold);
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .tasting-notes {
+            margin-top: 15px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .tasting-notes h5 {
+            color: var(--accent-gold);
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .tasting-notes p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* 頁底法定警語區塊 */
+        footer {
+            background-color: #0b140f;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 2px solid var(--accent-gold);
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+
+        footer p {
+            margin-bottom: 12px;
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.1rem; }
+            .section-title { font-size: 1.8rem; }
+            .wine-info-grid { grid-template-columns: 1fr; }
+            .winery-gallery { grid-template-columns: 1fr; }
+            .header-logos img { max-height: 50px; }
+            .menu-course { padding: 22px 14px; }
+            .dish-main-text { font-size: 0.8rem; }
+            .dish-sub-text { font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 右上角語言切換按鈕 -->
+    <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">繁中 / EN</button>
+
+    <!-- Logo 區塊（僅保留 Seapower 與 Querciabella） -->
+    <div class="header-logos">
+        <img src="logo/sp.png" alt="Seapower Logo">
+        <img src="logo/querciabella.png" alt="Querciabella Logo">
+    </div>
+
+    <!-- 首頁 Event 資料 -->
+    <header class="hero">
+        <h1>Querciabella Pairing Dinner</h1>
+        <div class="subtitle" data-en="at MESA by José Avillez" data-tc="at MESA by José Avillez">at MESA by José Avillez</div>
+        <div class="date" data-en="3 December 2026" data-tc="2026 年 12 月 3 日">3 December 2026</div>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. 品牌簡介 Section（放於菜單上方） -->
+        <h2 class="section-title" data-en="ABOUT QUERCIABELLA" data-tc="關於美橡樹酒莊">ABOUT QUERCIABELLA</h2>
+        <div class="about-wrapper">
+            <div class="about-section en-about">
+                <p>Founded in 1974, Querciabella is located in the heart of the Chianti Classico region in the hills of Tuscany. The name, meaning "beautiful oak," pays homage to the majestic trees and pristine natural beauty surrounding the estate.</p>
+                <p>Committed to absolute sustainability, Querciabella has practiced organic farming since 1988 and transitioned entirely to <strong>plant-based biodynamics</strong> in 2000. Strictly avoiding any animal-derived inputs, the estate stands globally as a pioneer in certified vegan fine winemaking.</p>
+                <p>Through meticulous high-altitude vineyard management, low yields, and uncompromising craftsmanship, Querciabella combines traditional Tuscan terroir with modern ethical responsibility, producing world-class wines of exceptional complexity, vibrant acidity, and remarkable aging potential.</p>
+            </div>
+            <div class="about-section tc-about" style="display:none;">
+                <p>Querciabella（美橡樹酒莊）創立於 1974 年，位於義大利托斯卡尼（Tuscany）心臟地帶的 Chianti Classico 產區。酒莊名稱意為「美麗的橡樹」，象徵著對這片自然土地與莊園周圍原生美景的敬意。</p>
+                <p>Querciabella 自 1988 年起全面實施有機耕作，並於 2000 年率先轉型為<strong>完全基於植物的生物動力法（Plant-based Biodynamics）</strong>。酒莊嚴格禁止使用任何動物性產品或副產品，是全球首屈一指的純素（Vegan）認證頂級酒莊。</p>
+                <p>透過高海拔葡萄園的精緻微氣候、極低的產量控制以及卓越的釀造工藝，Querciabella 完美融合了傳統托斯卡尼風土與現代永續理念，創造出具有極佳複雜度、優雅酸度與優雅陳年潛力的世界級佳釀。</p>
+            </div>
+
+            <!-- 酒莊相片展示 -->
+            <div class="winery-gallery">
+                <div class="winery-photo-card">
+                    <img src="images/img155.jpg" alt="Querciabella Oak Barrel">
+                </div>
+                <div class="winery-photo-card">
+                    <img src="images/Querciabella-Cellars03.jpg" alt="Querciabella Cellars">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 菜單 Section -->
+        <h2 class="section-title" data-en="PAIRING MENU" data-tc="精選餐酒晚宴菜單">PAIRING MENU</h2>
+
+        <!-- 1. PETISCOS / SNACKS -->
+        <div class="menu-course">
+            <div class="course-header" data-en="Petiscos · Snacks" data-tc="餐前小食 Petiscos · Snacks">Petiscos · Snacks</div>
+            <div class="dish-item">
+                <div class="dish-main-text" data-en="Tuna Tartare Cone" data-tc="吞拿魚塔塔脆筒">Tuna Tartare Cone</div>
+                <div class="dish-sub-text">Cone de Tártaro de Atum</div>
+            </div>
+        </div>
+
+        <!-- 2. COURSE 1 -->
+        <div class="menu-course">
+            <div class="course-header" data-en="Course I" data-tc="第一道菜 Course I">Course I</div>
+            <div class="dish-item">
+                <div class="dish-main-text" data-en="Grilled Lobster, Pumpkin, Ajo Blanco, Green Apple" data-tc="炭烤龍蝦 · 南瓜 · 西班牙杏仁蒜香白湯 · 青蘋果">Grilled Lobster, Pumpkin, Ajo Blanco, Green Apple</div>
+                <div class="dish-sub-text">Lagosta Grelhada, Abóbora, Ajo Blanco, Maçã Verde</div>
+            </div>
+            <div class="wine-pairing">
+                <span class="wine-tag" onclick="openModal('wine-mongrana-bianco-25')">Querciabella Casa di Mongrana Bianco 2025</span>
+            </div>
+        </div>
+
+        <!-- 3. COURSE 2 -->
+        <div class="menu-course">
+            <div class="course-header" data-en="Course II" data-tc="第二道菜 Course II">Course II</div>
+            <div class="dish-item">
+                <div class="dish-main-text" data-en="Charcoal-Grilled Octopus, Bell Pepper, Potato, Choi Sum, Gordal Olive" data-tc="炭烤八爪魚 · 烤甜椒 · 炭烤茄子 · 哥達橄欖">Charcoal-Grilled Octopus, Bell Pepper, Potato, Choi Sum, Gordal Olive</div>
+                <div class="dish-sub-text">Polvo na Brasa, Pimento, Batata, Beringela, Choi Sum, Azeitona Gordal</div>
+            </div>
+            <div class="wine-pairing">
+                <span class="wine-tag" onclick="openModal('wine-cc-2009')">Querciabella Chianti Classico DOCG 2009 (5 Litres)</span>
+                <span class="wine-tag" onclick="openModal('wine-cc-riserva-2021')">Querciabella Chianti Classico DOCG Riserva 2021</span>
+            </div>
+        </div>
+
+        <!-- 4. COURSE 3 -->
+        <div class="menu-course">
+            <div class="course-header" data-en="Course III" data-tc="第三道菜 Course III">Course III</div>
+            <div class="dish-item">
+                <div class="dish-main-text" data-en="Roasted Duck, Celeriac, Watercress, Roasted Chestnut, Chinese Dry Plum Jus" data-tc="香料鴨胸 · 塊根芹 · 西洋菜 · 栗子 · 話梅鴨汁">Roasted Duck, Celeriac, Watercress, Roasted Chestnut, Chinese Dry Plum Jus</div>
+                <div class="dish-sub-text">Pato Assado, Raiz de Aipo, Agrião, Castanha, Jus de Ameixa Chinesa Desidratada</div>
+            </div>
+            <div class="wine-pairing">
+                <span class="wine-tag" onclick="openModal('wine-camartina-2021')">Querciabella Camartina Toscana Rosso 2021</span>
+            </div>
+        </div>
+
+        <!-- 5. COURSE 4 -->
+        <div class="menu-course">
+            <div class="course-header" data-en="Course IV" data-tc="第四道菜 Course IV">Course IV</div>
+            <div class="dish-item">
+                <div class="dish-main-text" data-en="Portuguese Tenderloin, Bone Marrow, Potato Soufflé" data-tc="葡萄牙巴羅薩牛裏脊肉 · 牛骨髓 · 薯仔梳乎厘">Portuguese Tenderloin, Bone Marrow, Potato Soufflé</div>
+                <div class="dish-sub-text">Lombo de Carne Portuguesa DOP, Tutano, Batata Soufflé</div>
+            </div>
+            <div class="wine-pairing">
+                <span class="wine-tag" onclick="openModal('wine-gran-selezione-greve-2021')">Querciabella Chianti Classico Gran Selezione UGA Greve 2021</span>
+            </div>
+        </div>
+
+        <!-- 6. SOBREMESA / DESSERT -->
+        <div class="menu-course">
+            <div class="course-header" data-en="Sobremesa · Dessert" data-tc="甜品 Sobremesa · Dessert">Sobremesa · Dessert</div>
+            <div class="dish-item">
+                <div class="dish-main-text" data-en="Cheese Selection" data-tc="精選芝士拼盤">Cheese Selection</div>
+                <div class="dish-sub-text">Seleção de Queijos</div>
+            </div>
+            <div class="wine-pairing">
+                <span class="wine-tag" onclick="openModal('wine-batar-2022')">Querciabella Batàr Toscana Bianco 2022</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 酒款資訊彈出頁面 (Modal Popups) -->
+
+    <!-- 1. Casa di Mongrana Bianco 2025 -->
+    <div id="wine-mongrana-bianco-25" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wine-mongrana-bianco-25')">&times;</span>
+            <div class="wine-detail-header">
+                <h3 data-en="Querciabella Casa di Mongrana Bianco" data-tc="美橡樹蒙格拉納白酒">Querciabella Casa di Mongrana Bianco</h3>
+                <h4 data-en="Toscana IGT Bianco" data-tc="托斯卡尼 IGT 白酒">Toscana IGT Bianco</h4>
+            </div>
+            <div class="wine-img-container">
+                <img src="images/WITQUEMBQT-25.jpg" alt="Querciabella Casa di Mongrana Bianco 2025">
+            </div>
+            <div class="wine-info-grid">
+                <div class="wine-info-item"><span data-en="Vintage" data-tc="年份">Vintage</span>2025</div>
+                <div class="wine-info-item"><span data-en="Alcohol" data-tc="酒精度">Alcohol</span>12.5% ABV</div>
+                <div class="wine-info-item"><span data-en="Grape Variety" data-tc="葡萄品種">Grape Variety</span>100% Vermentino</div>
+                <div class="wine-info-item"><span data-en="Winemaking" data-tc="釀造工藝">Winemaking</span>Small cement &amp; stainless steel vats</div>
+                <div class="wine-info-item"><span data-en="Origin" data-tc="產地">Origin</span>Alberese, Grosseto (Maremma Coast)</div>
+                <div class="wine-info-item"><span data-en="Appellation" data-tc="產區">Appellation</span>Toscana IGT</div>
+            </div>
+            <div class="tasting-notes">
+                <h5 data-en="Tasting Notes" data-tc="品飲筆記">Tasting Notes</h5>
+                <p class="note-en">Grown along the Tuscan Coast in Alberese, Grosseto (Banditella &amp; Vallemaggiore) under organic farming, and fermented in small cement and stainless steel vats. Fresh citrus, white peach, and wild herbs lead into a subtle saline edge—bright, zesty, and effortlessly drinkable with a clean, refreshing finish.</p>
+                <p class="note-tc" style="display:none;">源自托斯卡尼海岸 Grosseto 省 Alberese（Banditella 與 Vallemaggiore）的有機葡萄園，於小型水泥槽與不鏽鋼槽發酵以保留純淨果香。展現清新柑橘、白桃與野生香草氣息，並帶有一抹細緻海風鹹鮮感；口感明亮活潑、清爽易飲，尾韻乾淨俐落。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Chianti Classico DOCG 2009 (5 Litres) -->
+    <div id="wine-cc-2009" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wine-cc-2009')">&times;</span>
+            <div class="wine-detail-header">
+                <h3 data-en="Querciabella Chianti Classico DOCG 2009 (5 Litres)" data-tc="美橡樹基昂蒂紅酒 2009 (5公升)">Querciabella Chianti Classico DOCG 2009 (5 Litres)</h3>
+                <h4 data-en="Chianti Classico DOCG" data-tc="基昂蒂 DOCG">Chianti Classico DOCG</h4>
+            </div>
+            <div class="wine-img-container">
+                <img src="images/WITQUECCJB-09.png" alt="Querciabella Chianti Classico DOCG 2009 5L">
+            </div>
+            <div class="wine-info-grid">
+                <div class="wine-info-item"><span data-en="Vintage" data-tc="年份">Vintage</span>2009</div>
+                <div class="wine-info-item"><span data-en="Format &amp; ABV" data-tc="容量及酒精度">Format &amp; ABV</span>5 Litres · 13.5% ABV</div>
+                <div class="wine-info-item"><span data-en="Grape Variety" data-tc="葡萄品種">Grape Variety</span>95% Sangiovese, 5% Cabernet Sauvignon</div>
+                <div class="wine-info-item"><span data-en="Farming" data-tc="耕作方式">Farming</span>Organic &amp; Biodynamic (Vegan)</div>
+                <div class="wine-info-item"><span data-en="Origin" data-tc="產地">Origin</span>Chianti Classico, Tuscany, Italy</div>
+                <div class="wine-info-item"><span data-en="Critics" data-tc="酒評分數">Critics</span>90 James Suckling</div>
+            </div>
+            <div class="tasting-notes">
+                <h5 data-en="Tasting Notes" data-tc="品飲筆記">Tasting Notes</h5>
+                <p class="note-en">A blend of 95% Sangiovese and 5% Cabernet Sauvignon (13.5% ABV) from a vintage shaped by cool spring temperatures and abundant rainfall, resulting in well-balanced alcohol and acidity. Vivid on the nose and palate with dark cherry, violets, and berries, leading to a fresh finish (served here in a 5-litre format).</p>
+                <p class="note-tc" style="display:none;">由 95% Sangiovese 與 5% Cabernet Sauvignon 混釀而成（酒精度 13.5% ABV）。2009 年春季氣溫涼爽且雨量充沛，造就平衡的酒精度與酸度；香氣與口感皆展現鮮明的黑櫻桃、紫羅蘭與漿果風味，尾韻清爽（此款為 5 公升大容量裝）。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Chianti Classico DOCG Riserva 2021 -->
+    <div id="wine-cc-riserva-2021" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wine-cc-riserva-2021')">&times;</span>
+            <div class="wine-detail-header">
+                <h3 data-en="Querciabella Chianti Classico DOCG Riserva" data-tc="美橡樹基昂蒂特釀紅酒">Querciabella Chianti Classico DOCG Riserva</h3>
+                <h4 data-en="Chianti Classico DOCG Riserva" data-tc="基昂蒂 DOCG 特釀">Chianti Classico DOCG Riserva</h4>
+            </div>
+            <div class="wine-img-container">
+                <img src="images/WITQUECCRQT-21.png" alt="Querciabella Chianti Classico DOCG Riserva 2021">
+            </div>
+            <div class="wine-info-grid">
+                <div class="wine-info-item"><span data-en="Vintage" data-tc="年份">Vintage</span>2021</div>
+                <div class="wine-info-item"><span data-en="Alcohol" data-tc="酒精度">Alcohol</span>14% ABV</div>
+                <div class="wine-info-item"><span data-en="Grape Variety" data-tc="葡萄品種">Grape Variety</span>100% Sangiovese</div>
+                <div class="wine-info-item"><span data-en="Maturation" data-tc="陳釀工藝">Maturation</span>16 months in French oak barriques &amp; tonneaux (up to 20% new), plus 1+ year in bottle</div>
+                <div class="wine-info-item"><span data-en="Origin" data-tc="產地">Origin</span>Greve, Lamole &amp; Radda in Chianti</div>
+                <div class="wine-info-item"><span data-en="Appellation" data-tc="產區">Appellation</span>Chianti Classico DOCG Riserva</div>
+            </div>
+            <div class="tasting-notes">
+                <h5 data-en="Tasting Notes" data-tc="品飲筆記">Tasting Notes</h5>
+                <p class="note-en">100% Sangiovese uniting three distinct terroirs—Ruffoli in Greve (350–550m), high-altitude Lamole (nearly 700m) for elegant structure, and Radda (450m) for persistent tannins and darker fruit. Matured 16 months in French oak barriques and tonneaux (up to 20% new) plus over a year in bottle, delivering prolonged-ripening complexity and finesse.</p>
+                <p class="note-tc" style="display:none;">100% Sangiovese，匯聚三大經典風土：Greve 的 Ruffoli（350–550 公尺）、近 700 公尺高海拔 Lamole 賦予優雅骨架，以及 Radda（450 公尺）帶來深色果味與持久單寧。於法國橡木桶（barriques 與 tonneaux，最高 20% 新桶）熟化 16 個月並瓶陳一年以上，展現 2021 年份細膩而複雜的層次。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Camartina Toscana Rosso 2021 -->
+    <div id="wine-camartina-2021" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wine-camartina-2021')">&times;</span>
+            <div class="wine-detail-header">
+                <h3 data-en="Querciabella Camartina Toscana Rosso" data-tc="美橡樹卡瑪天娜紅酒">Querciabella Camartina Toscana Rosso</h3>
+                <h4 data-en="Toscana IGT" data-tc="托斯卡尼 IGT">Toscana IGT</h4>
+            </div>
+            <div class="wine-img-container">
+                <img src="images/WITQUECTRQT-21.png" alt="Querciabella Camartina Toscana Rosso 2021">
+            </div>
+            <div class="wine-info-grid">
+                <div class="wine-info-item"><span data-en="Vintage" data-tc="年份">Vintage</span>2021</div>
+                <div class="wine-info-item"><span data-en="Alcohol" data-tc="酒精度">Alcohol</span>14.5% ABV</div>
+                <div class="wine-info-item"><span data-en="Grape Variety" data-tc="葡萄品種">Grape Variety</span>70% Cabernet Sauvignon, 30% Sangiovese</div>
+                <div class="wine-info-item"><span data-en="Maturation" data-tc="陳釀工藝">Maturation</span>18 months in French oak barriques (up to 20% new), plus 1+ year in bottle</div>
+                <div class="wine-info-item"><span data-en="Origin" data-tc="產地">Origin</span>Ruffoli, Greve in Chianti (Tuscany)</div>
+                <div class="wine-info-item"><span data-en="Appellation" data-tc="產區">Appellation</span>Toscana IGT</div>
+            </div>
+            <div class="tasting-notes">
+                <h5 data-en="Tasting Notes" data-tc="品飲筆記">Tasting Notes</h5>
+                <p class="note-en">Produced only in standout vintages from estate vineyards in Ruffoli, Greve in Chianti (Casaocci Sud for Cabernet Sauvignon; Montoro, Solatio, and Tinamicaio for Sangiovese). Fermented lot by lot and aged 18 months in French oak barriques (up to 20% new) plus at least a year in bottle, showing prolonged-ripening depth, complexity, and finesse.</p>
+                <p class="note-tc" style="display:none;">僅於卓越年份釀造，葡萄來自 Greve in Chianti 的 Ruffoli 莊園地塊（Casaocci Sud 的 Cabernet Sauvignon 及 Montoro、Solatio、Tinamicaio 的 Sangiovese）。分批獨立發酵並於法國橡木桶（最高 20% 新桶）熟化 18 個月，再於瓶中陳年至少一年，展現漫長成熟期造就的深邃複雜度與優雅格調。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Chianti Classico Gran Selezione UGA Greve 2021 -->
+    <div id="wine-gran-selezione-greve-2021" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wine-gran-selezione-greve-2021')">&times;</span>
+            <div class="wine-detail-header">
+                <h3 data-en="Querciabella Chianti Classico Gran Selezione UGA Greve" data-tc="美橡樹基昂蒂特級珍藏格雷夫紅酒">Querciabella Chianti Classico Gran Selezione UGA Greve</h3>
+                <h4 data-en="Chianti Classico DOCG Gran Selezione" data-tc="基昂蒂 DOCG 特級珍藏">Chianti Classico DOCG Gran Selezione</h4>
+            </div>
+            <div class="wine-img-container">
+                <img src="images/WITQUECCGSGQT-21.png" alt="Querciabella Chianti Classico Gran Selezione UGA Greve 2021">
+            </div>
+            <div class="wine-info-grid">
+                <div class="wine-info-item"><span data-en="Vintage" data-tc="年份">Vintage</span>2021</div>
+                <div class="wine-info-item"><span data-en="Alcohol" data-tc="酒精度">Alcohol</span>14% ABV</div>
+                <div class="wine-info-item"><span data-en="Grape Variety" data-tc="葡萄品種">Grape Variety</span>100% Sangiovese</div>
+                <div class="wine-info-item"><span data-en="Maturation" data-tc="陳釀工藝">Maturation</span>16–18 months in large oak casks (25–30 hL), plus 1+ year in bottle</div>
+                <div class="wine-info-item"><span data-en="Origin" data-tc="產地">Origin</span>Vigna 4 &amp; Vigna 5, Solatio, Ruffoli di Greve (550m a.s.l.)</div>
+                <div class="wine-info-item"><span data-en="Appellation" data-tc="產區">Appellation</span>Chianti Classico DOCG Gran Selezione</div>
+            </div>
+            <div class="tasting-notes">
+                <h5 data-en="Tasting Notes" data-tc="品飲筆記">Tasting Notes</h5>
+                <p class="note-en">From Vigna 4 and Vigna 5 in the Solatio site (550m a.s.l.) on rocky slate and sandstone soils, aged 16–18 months in large oak casks (25–30 hL) with minimal new oak. Defined by textbook red cherry clarity, remarkable depth, vibrant acidity, and structured precision built to evolve over two decades.</p>
+                <p class="note-tc" style="display:none;">源自海拔 550 公尺 Solatio 地塊的 Vigna 4 與 Vigna 5 單一園（板岩與砂岩土壤），於 25–30 hL 大型橡木桶熟化 16–18 個月以保留果味純淨度。展現教科書級別的紅櫻桃純淨香氣、出色深度、明亮酸度與精準結構，具備二十年陳年潛力。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. Batàr Toscana Bianco 2022 -->
+    <div id="wine-batar-2022" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wine-batar-2022')">&times;</span>
+            <div class="wine-detail-header">
+                <h3 data-en="Querciabella Batàr Toscana Bianco" data-tc="美橡樹巴特白酒">Querciabella Batàr Toscana Bianco</h3>
+                <h4 data-en="Bianco di Toscana IGT" data-tc="托斯卡尼 IGT 白酒">Bianco di Toscana IGT</h4>
+            </div>
+            <div class="wine-img-container">
+                <img src="images/WITQUEBTBQT-22.png" alt="Querciabella Batàr Toscana Bianco 2022">
+            </div>
+            <div class="wine-info-grid">
+                <div class="wine-info-item"><span data-en="Vintage" data-tc="年份">Vintage</span>2022</div>
+                <div class="wine-info-item"><span data-en="Alcohol" data-tc="酒精度">Alcohol</span>14% ABV</div>
+                <div class="wine-info-item"><span data-en="Grape Variety" data-tc="葡萄品種">Grape Variety</span>50% Chardonnay, 50% Pinot Bianco</div>
+                <div class="wine-info-item"><span data-en="Maturation" data-tc="陳釀工藝">Maturation</span>Fermented &amp; aged 9+ months on lees in French oak barriques (20% new)</div>
+                <div class="wine-info-item"><span data-en="Origin" data-tc="產地">Origin</span>Ruffoli, Greve in Chianti (350–600m a.s.l.)</div>
+                <div class="wine-info-item"><span data-en="Appellation" data-tc="產區">Appellation</span>Bianco di Toscana IGT</div>
+            </div>
+            <div class="tasting-notes">
+                <h5 data-en="Tasting Notes" data-tc="品飲筆記">Tasting Notes</h5>
+                <p class="note-en">An equal blend of Chardonnay from high-altitude galestro and sandstone plots (up to 600m) for flinty minerality and precision, and Pinot Bianco from cooler north-facing clay-schist plots (400m) for textural complexity. Matured over 9 months on its own yeasts in French oak barriques (20% new), dazzling with vivacity, depth, and 20+ years of ageing potential.</p>
+                <p class="note-tc" style="display:none;">以 50% Chardonnay（源自海拔最高 600 公尺的 Galestro 與砂岩地塊，賦予燧石礦物感與精準度）及 50% Pinot Bianco（源自 400 公尺朝北涼爽黏土片岩地塊，帶來豐富層次質感）混釀。於法國橡木桶（20% 新桶）帶渣陳釀超過 9 個月，展現迷人活力、深邃層次與逾二十年陳年潛力。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁底法定警語 -->
+    <footer>
+        <p>過量飲酒危害健康<br>
+        CONSUMIR BEBIDAS ALCOÓLICAS EM EXCESSO PREJUDICA A SAÚDE<br>
+        EXCESSIVE DRINKING OF ALCOHOLIC BEVERAGES IS HARMFUL TO HEALTH</p>
+        
+        <p style="margin-top: 15px;">禁止向未滿十八歲人士銷售或提供酒精飲料<br>
+        A VENDA OU DISPONIBILIZAÇÃO DE BEBIDAS ALCOÓLICAS A MENORES DE 18 ANOS É PROIBIDA<br>
+        THE SALE OR SUPPLY OF ALCOHOLIC BEVERAGES TO ANYONE UNDER THE AGE OF 18 IS PROHIBITED</p>
+    </footer>
+
+    <!-- JavaScript 邏輯：Modal 彈窗控制與一鍵語言切換 -->
+    <script>
+        let currentLang = 'en'; // 預設英文
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'tc' : 'en';
+            document.getElementById('langBtn').innerText = currentLang === 'en' ? '繁中 / EN' : 'EN / 繁中';
+
+            // 切換一般帶有 data-en / data-tc 的元素
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (currentLang === 'tc') {
+                    el.innerText = el.getAttribute('data-tc');
+                } else {
+                    el.innerText = el.getAttribute('data-en');
+                }
+            });
+
+            // 切換品牌簡介區塊
+            if (currentLang === 'tc') {
+                document.querySelector('.en-about').style.display = 'none';
+                document.querySelector('.tc-about').style.display = 'block';
+            } else {
+                document.querySelector('.en-about').style.display = 'block';
+                document.querySelector('.tc-about').style.display = 'none';
+            }
+
+            // 切換品飲筆記 (Tasting Notes)
+            document.querySelectorAll('.tasting-notes').forEach(container => {
+                const pEn = container.querySelector('.note-en');
+                const pTc = container.querySelector('.note-tc');
+                if (pEn && pTc) {
+                    if (currentLang === 'tc') {
+                        pEn.style.display = 'none';
+                        pTc.style.display = 'block';
+                    } else {
+                        pEn.style.display = 'block';
+                        pTc.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+            document.body.style.overflow = "hidden"; // 防止背景滾動
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // 點擊 Modal 外部背景自動關閉
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+    </script>
+</body>
+</html>
